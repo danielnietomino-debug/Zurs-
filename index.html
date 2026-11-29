@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZÜRS (Zurs) · Camisetas de fútbol y marca de ropa deportiva de Madrid con Z</title>
+<meta name="description" content="ZÜRS (Zurs) es una marca deportiva de Madrid con Z: camisetas de fútbol y ropa deportiva premium para la gente de barrio. Colección ERA-01 en granate, crema y azul. Únete al primer drop.">
+<meta name="keywords" content="camisetas de fútbol, marca de ropa deportiva, marca deportiva, zurs, ZÜRS, Madrid con Z, Madriz, camisetas de fútbol Madrid, camisetas de fútbol retro, ropa deportiva Madrid, ERA-01">
+<link rel="canonical" href="https://danielnietomino-debug.github.io/Zurs-/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#490410">
+<link rel="icon" type="image/svg+xml" href="img/logo_mz_dorado.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="ZÜRS">
+<meta property="og:title" content="ZÜRS · Camisetas de fútbol · Marca deportiva de Madrid con Z">
+<meta property="og:description" content="Colección ERA-01: granate, crema y azul. Ropa premium para la gente de barrio. Únete al primer drop.">
+<meta property="og:url" content="https://danielnietomino-debug.github.io/Zurs-/">
+<meta property="og:image" content="https://danielnietomino-debug.github.io/Zurs-/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZÜRS","alternateName":"ZÜRS Madrid","url":"https://danielnietomino-debug.github.io/Zurs-/","logo":"https://danielnietomino-debug.github.io/Zurs-/img/logo_mz_dorado.svg","description":"ZÜRS (Zurs): marca deportiva y marca de ropa deportiva de Madrid con Z. Camisetas de fútbol premium para la gente de barrio.","slogan":"More than a game","sameAs":["https://www.instagram.com/zurs.mz/"],"address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"}}</script>
+<style>html,body{margin:0}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Sedgwick+Ave+Display&family=Permanent+Marker&display=swap">
+<style>
+/* Layout: casa de lujo sobre un campo de tierra de barrio teñido en granate y crema. Mucho aire, serif fina, menú mínimo, transiciones lentas. Las camisetas cuelgan de unas manos y la tela se mueve. Un solo look claro, a propósito. */
+:root{
+  --hueso:#f7f2ea;
+  --crema:#E7DBC8;
+  --granate:#490410;
+  --granate-2:#6a0c1d;
+  --dorado:#D0B27C;
+  --tinta:#1f0b0f;
+  --gris:#6b5a5c;
+  --velo:rgba(247,242,234,.88);
+  --linea:rgba(73,4,16,.16);
+  --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --sans:"Jost","Futura","Helvetica Neue",Arial,sans-serif;
+  --gl:max(16px,env(safe-area-inset-left,0px));
+  --gr:max(16px,env(safe-area-inset-right,0px));
+  --lento:cubic-bezier(.22,.61,.12,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--hueso);scroll-behavior:smooth}
+body{position:relative;z-index:0;background:var(--hueso);color:var(--tinta);font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+.wrap{padding-left:var(--gl);padding-right:var(--gr);max-width:1080px;margin:0 auto}
+.serif{font-family:var(--serif);font-weight:400;line-height:1}
+.sup{font-family:var(--sans);font-size:.66rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;margin:0}
+
+/* Fondo: el campo */
+.fondo{position:fixed;inset:0;z-index:-2;background:var(--granate) url(img/fondo_campo.jpg) center/cover no-repeat;transform:scale(1.08);animation:respira 14s ease-in-out infinite alternate}
+.fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,242,234,.58) 0%,rgba(247,242,234,.8) 45%,rgba(247,242,234,.86) 100%)}
+@keyframes respira{to{transform:scale(1.16) translateY(-2%)}}
+
+/* Botones */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:var(--sans);font-size:.7rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;padding:18px 28px;border:1px solid var(--granate);cursor:pointer;overflow:hidden;isolation:isolate;transition:color .6s var(--lento),letter-spacing .6s var(--lento)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform .7s var(--lento)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1);transform-origin:left}
+.btn:hover{letter-spacing:.36em}
+.btn svg{width:16px;height:16px;flex:none;transition:transform .6s var(--lento)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-lleno{background:var(--granate);color:var(--hueso)}
+.btn-lleno::before{background:var(--tinta)}
+.btn-borde{background:transparent;color:var(--granate)}
+.btn-borde::before{background:var(--granate)}
+.btn-borde:hover,.btn-borde:focus-visible{color:var(--hueso)}
+.btn-crema{background:var(--crema);color:var(--granate);border-color:var(--crema)}
+.btn-crema::before{background:var(--hueso)}
+.btn:active{transform:scale(.98)}
+
+/* Cabecera */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--hueso)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(247,242,234,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--linea)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:14px}
+.hambur{justify-self:start;display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;cursor:pointer;color:var(--granate);font-family:var(--sans);font-size:.64rem;letter-spacing:.3em;text-transform:uppercase}
+.hambur i{display:grid;gap:5px;width:22px}
+.hambur i b{display:block;height:1px;background:currentColor;transition:transform .6s var(--lento),width .6s var(--lento)}
+.hambur i b:last-child{width:14px}
+.hambur:hover i b:last-child{width:22px}
+.marca{justify-self:center;text-decoration:none;font-family:var(--serif);font-size:1.7rem;letter-spacing:.34em;padding-left:.34em;color:var(--granate);line-height:1}
+.cab-ig{justify-self:end;display:grid;place-items:center;width:38px;height:38px;color:var(--granate);border-radius:50%;transition:background .5s,color .5s,transform .6s var(--lento)}
+.cab-ig:hover{background:var(--granate);color:var(--hueso);transform:rotate(-12deg)}
+.cab-ig svg{width:18px;height:18px}
+
+/* Menú a pantalla completa */
+.menu{position:fixed;inset:0;z-index:70;background:var(--granate);color:var(--hueso);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 24px) var(--gl);clip-path:circle(0% at 30px 30px);transition:clip-path .9s var(--lento);visibility:hidden}
+.menu.abierto{clip-path:circle(150% at 30px 30px);visibility:visible}
+.menu-top{display:flex;justify-content:space-between;align-items:center}
+.menu-top button{background:none;border:0;color:var(--hueso);font-family:var(--sans);font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;padding:8px 0}
+.menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.menu nav a{font-family:var(--serif);font-size:clamp(2.6rem,12vw,4.6rem);line-height:1.12;text-decoration:none;display:flex;align-items:baseline;gap:14px;opacity:0;transform:translateY(30px);transition:opacity .8s var(--lento),transform .8s var(--lento),color .4s}
+.menu nav a small{font-family:var(--sans);font-size:.62rem;letter-spacing:.3em;color:var(--dorado)}
+.menu nav a:hover{color:var(--dorado)}
+.menu.abierto nav a{opacity:1;transform:none}
+.menu.abierto nav a:nth-child(2){transition-delay:.08s}.menu.abierto nav a:nth-child(3){transition-delay:.16s}.menu.abierto nav a:nth-child(4){transition-delay:.24s}.menu.abierto nav a:nth-child(5){transition-delay:.32s}.menu.abierto nav a:nth-child(6){transition-delay:.4s}.menu.abierto nav a:nth-child(7){transition-delay:.48s}
+.menu-pie{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,242,234,.6)}
+
+/* Barra de botones inferior */
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:45;display:flex;gap:2px;padding:5px;background:rgba(31,11,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(208,178,124,.35);border-radius:999px;box-shadow:0 18px 40px -16px rgba(31,11,15,.6);animation:aparece 1.2s var(--lento) .4s both}
+@keyframes aparece{from{transform:translate(-50%,120%)}}
+.dock a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:7px 8px 6px;border-radius:999px;color:rgba(247,242,234,.72);text-decoration:none;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;transition:color .5s,background .5s}
+.dock a svg{width:18px;height:18px;transition:transform .6s var(--lento)}
+.dock a:hover svg,.dock a.activo svg{transform:translateY(-2px) scale(1.1)}
+.dock a.activo{color:var(--hueso);background:var(--granate-2)}
+.dock a.activo::after{content:"";position:absolute;top:3px;width:4px;height:4px;border-radius:50%;background:var(--dorado)}
+
+/* Portada */
+.hero{position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0;text-align:center;padding-block:28px 40px}
+.hero .sup{color:var(--gris)}
+.hero h1{font-size:clamp(3.8rem,20vw,8.5rem);color:var(--granate);letter-spacing:.04em;margin-top:10px}
+.lema{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--gris);margin:6px 0 0}
+.escena{position:relative;width:100%;max-width:540px;margin:6px auto 0;aspect-ratio:1/1.08;touch-action:pan-y;cursor:grab}
+.escena:active{cursor:grabbing}
+.escena canvas{width:100%;height:100%;display:block}
+.toca{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);white-space:nowrap;animation:parpadeo 3s ease-in-out infinite}
+@keyframes parpadeo{50%{opacity:.35}}
+.nombre{min-height:3.2rem;display:grid;gap:2px;margin-top:-8px}
+.nombre b{font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--granate);line-height:1;transition:opacity .8s var(--lento),transform .8s var(--lento)}
+.nombre span{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
+.nombre.cambia b{opacity:0;transform:translateY(10px)}
+.selector{display:flex;justify-content:center;align-items:center;gap:18px;margin:18px 0 6px}
+.punto{width:30px;height:30px;border-radius:50%;border:1px solid transparent;background:none;padding:4px;cursor:pointer;transition:border-color .6s,transform .6s var(--lento)}
+.punto i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(31,11,15,.15)}
+.punto[aria-pressed="true"]{border-color:var(--granate);transform:scale(1.15)}
+.barra{width:120px;height:1px;background:var(--linea);margin:12px auto 0;position:relative;overflow:hidden}
+.barra i{position:absolute;inset:0;background:var(--granate);transform-origin:left;transform:scaleX(0)}
+.acciones{display:grid;gap:10px;margin-top:22px}
+
+/* Secciones */
+.s{position:relative}
+.s>.wrap{padding-block:84px}
+.s:not(.madriz):not(.unete):not(.recom)>.wrap{position:relative}
+.cab{display:grid;gap:14px;margin-bottom:40px;text-align:center;justify-items:center}
+.cab .sup{color:#8f6f3c}
+.cab h2{font-size:clamp(2.6rem,12vw,4.8rem);color:var(--granate);line-height:1.02}
+.cab p{margin:0;color:var(--gris);max-width:46ch}
+.cab::after{content:"";width:1px;height:46px;background:linear-gradient(var(--dorado),transparent);margin-top:8px}
+
+/* Colección */
+.coleccion{display:grid;gap:56px}
+.pieza{display:grid;gap:16px;text-align:center}
+.vitrina{position:relative;aspect-ratio:1/1;background:radial-gradient(60% 55% at 50% 45%,#fff 0%,rgba(255,255,255,.55) 55%,transparent 72%);perspective:1000px;touch-action:pan-y}
+.vitrina img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 34px 30px rgba(31,11,15,.28));animation:colgar 12s ease-in-out infinite;transition:transform .3s ease-out}
+.pieza:nth-child(2) .vitrina img{animation-delay:-4s}
+.pieza:nth-child(3) .vitrina img{animation-delay:-8s}
+@keyframes colgar{0%,100%{transform:rotateY(-14deg) rotateZ(-2deg) translateY(0)}25%{transform:rotateY(4deg) rotateZ(1deg) translateY(-10px)}50%{transform:rotateY(16deg) rotateZ(2deg) translateY(-4px)}75%{transform:rotateY(-2deg) rotateZ(-1deg) translateY(-12px)}}
+.vitrina::after{content:"";position:absolute;left:25%;right:25%;bottom:4%;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,11,15,.22),transparent);animation:sombra 12s ease-in-out infinite}
+@keyframes sombra{25%,75%{transform:scaleX(.82);opacity:.7}}
+.pieza h3{font-family:var(--serif);font-size:1.9rem;color:var(--granate);line-height:1}
+.pieza p{margin:0;color:var(--gris);font-size:.88rem}
+.pieza .sup{color:var(--dorado);font-size:.58rem}
+.pieza .btn{justify-self:center;min-width:220px}
+
+/* Lookbook */
+.tira{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gr) 14px var(--gl);margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--gl));scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.foto-l{flex:0 0 80%;max-width:420px;scroll-snap-align:center;margin:0;position:relative;overflow:hidden;background:var(--crema)}
+.foto-l img{width:100%;aspect-ratio:4/5;object-fit:cover;animation:kenburns 15s ease-in-out infinite alternate}
+@keyframes kenburns{to{transform:scale(1.1) translate(-2%,-2%)}}
+.foto-l figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(31,11,15,.7));color:var(--hueso);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase}
+.desliza{display:flex;align-items:center;gap:12px;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
+.desliza::after{content:"";flex:1;height:1px;background:var(--linea)}
+.mosaico{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.mosaico figure{margin:0;overflow:hidden;background:var(--crema)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--lento)}
+.mosaico figure:hover img{transform:scale(1.07)}
+.mosaico .ancha{grid-column:1/-1;aspect-ratio:1/1}
+.mosaico .alta{aspect-ratio:3/4.4}
+
+/* Madriz */
+.madriz{color:var(--hueso);background:#150608 url(img/fondo_fronton.jpg) center/cover;overflow:hidden}
+.madriz::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 40%,rgba(73,4,16,.35),rgba(15,4,6,.82))}
+.madriz .wrap{position:relative;display:grid;gap:20px;justify-items:center;text-align:center}
+.madriz .sup{color:var(--dorado)}
+.bandera{width:min(40vw,160px);height:auto;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);animation:ondear 12s ease-in-out infinite;transform-origin:left center}
+@keyframes ondear{0%,100%{transform:rotate(-6deg) skewY(0)}50%{transform:rotate(-2deg) skewY(-3deg)}}
+.spray{font-family:"Sedgwick Ave Display","Permanent Marker",cursive;font-size:clamp(4.4rem,25vw,10.5rem);line-height:.9;margin:0;color:var(--crema);transform:rotate(-4deg);text-shadow:0 0 18px rgba(231,219,200,.25),4px 5px 0 var(--granate),5px 8px 16px rgba(0,0,0,.6)}
+.spray .z{color:var(--dorado);display:inline-block;transform:rotate(8deg) scale(1.15);text-shadow:0 0 22px rgba(208,178,124,.55),4px 5px 0 var(--granate)}
+.goteo{position:relative;width:min(80vw,500px);height:44px;margin-top:-14px}
+.goteo i{position:absolute;top:0;width:5px;border-radius:0 0 4px 4px;background:var(--crema);opacity:.85;transform-origin:top;animation:gotear 10s ease-in infinite}
+.goteo i:nth-child(1){left:14%;height:22px}.goteo i:nth-child(2){left:37%;height:38px;animation-delay:2s}.goteo i:nth-child(3){left:58%;height:16px;animation-delay:4s}.goteo i:nth-child(4){left:79%;height:30px;background:var(--dorado);animation-delay:1s}
+@keyframes gotear{0%{transform:scaleY(.3)}50%,100%{transform:scaleY(1)}}
+.tag{font-family:"Sedgwick Ave Display","Permanent Marker",cursive;font-size:1.8rem;color:var(--dorado);transform:rotate(-3deg);margin:0}
+.madriz .txt{margin:0;max-width:40ch;color:rgba(247,242,234,.82)}
+.sello{border:1px solid rgba(231,219,200,.4);padding:9px 16px;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--crema);transform:rotate(2deg)}
+
+/* Historia */
+.historia .wrap{display:grid;gap:30px}
+.hist-foto{position:relative;overflow:hidden;max-width:460px;margin:0 auto;width:100%}
+.hist-foto img{width:100%;animation:kenburns 15s ease-in-out infinite alternate}
+.texto{display:grid;gap:18px;font-size:1rem;max-width:58ch;margin:0 auto}
+.texto p{margin:0}
+.texto strong{color:var(--granate);font-weight:500}
+.cita{font-family:var(--serif);font-style:italic;font-size:clamp(2rem,9vw,3rem);line-height:1.08;color:var(--granate);text-align:center;margin:10px 0 0;padding-top:24px;border-top:1px solid var(--dorado);text-wrap:balance}
+.barrios{display:grid;grid-template-columns:1fr 1px 1fr;gap:16px;text-align:center}
+.barrios hr{border:0;background:var(--dorado);width:1px;margin:0}
+.barrios b{display:block;font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--granate);line-height:1.1}
+.barrios span{font-size:.8rem;color:var(--gris)}
+
+/* MZ */
+.mz3d{max-width:520px;margin:0 auto 36px;perspective:900px}
+.mz3d img{width:100%;box-shadow:0 30px 60px -30px rgba(73,4,16,.45);animation:mzgira 12s ease-in-out infinite}
+@keyframes mzgira{0%,100%{transform:rotateY(-10deg) rotateX(4deg)}50%{transform:rotateY(10deg) rotateX(-3deg)}}
+.letras{display:grid;border-top:1px solid var(--linea)}
+.letra{display:grid;grid-template-columns:3.4rem 1fr;gap:16px;padding-block:20px;border-bottom:1px solid var(--linea)}
+.letra .k{font-family:var(--serif);font-size:3.4rem;line-height:.8;color:var(--granate)}
+.letra h3{font-family:var(--sans);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;font-weight:500;margin-bottom:4px}
+.letra p{margin:0;color:var(--gris);font-size:.94rem}
+
+/* Manada */
+.felinos{display:grid;gap:14px}
+.felino{position:relative;overflow:hidden;min-height:250px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.felino>*{position:relative}
+.felino h3{font-family:var(--serif);font-size:2.1rem;line-height:1}
+.felino p{margin:0;font-size:.92rem;max-width:34ch}
+.nieve{background-color:#f4f2ee;color:var(--tinta);background-image:radial-gradient(circle at 20% 30%,transparent 9px,#6d6a66 10px,#6d6a66 13px,transparent 14px),radial-gradient(circle at 70% 60%,transparent 8px,#7b7772 9px,#7b7772 12px,transparent 13px),radial-gradient(circle at 45% 85%,#8a8580 4px,transparent 5px);background-size:120px 110px,140px 120px,90px 80px;border:1px solid var(--linea);animation:manchas 15s linear infinite}
+@keyframes manchas{to{background-position:120px 0,-140px 0,90px 0}}
+.nieve::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,242,238,.15),rgba(244,242,238,.96) 62%)}
+.nieve .sup{color:var(--gris)}
+.pantera{background:radial-gradient(120% 90% at 80% 0%,#3a2a2d,#0d0a0b 55%);color:var(--crema)}
+.pantera::before{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(208,178,124,.16) 50%,transparent 60%);animation:brillo 12s ease-in-out infinite}
+@keyframes brillo{0%{transform:translateX(-40%)}60%,100%{transform:translateX(40%)}}
+.pantera .sup{color:var(--dorado)}
+
+/* Recomendación */
+.recom{background:var(--velo)}
+.quiz{max-width:560px;margin:0 auto;display:grid;gap:30px}
+.preg{display:grid;gap:12px;border:0;margin:0;padding:0}
+.preg legend{font-family:var(--serif);font-size:1.6rem;color:var(--granate);line-height:1.15;margin-bottom:12px;padding:0}
+.preg legend small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dorado);margin-bottom:6px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.op{position:relative}
+.op input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.op span{display:flex;align-items:center;gap:10px;height:100%;padding:14px;border:1px solid var(--linea);background:rgba(255,255,255,.6);font-size:.86rem;transition:border-color .5s,background .5s,color .5s}
+.op span i{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(31,11,15,.2)}
+.op input:checked+span{border-color:var(--granate);background:var(--granate);color:var(--hueso)}
+.op input:focus-visible+span{outline:2px solid var(--dorado);outline-offset:2px}
+.resultado{display:grid;gap:16px;text-align:center;justify-items:center;padding:30px 20px;border:1px solid var(--dorado);background:rgba(255,255,255,.7);animation:surge 1.2s var(--lento)}
+@keyframes surge{from{transform:translateY(20px)}}
+.resultado img{width:min(70vw,280px);filter:drop-shadow(0 24px 20px rgba(31,11,15,.25));animation:colgar 12s ease-in-out infinite}
+.resultado h3{font-family:var(--serif);font-size:2.2rem;color:var(--granate);line-height:1}
+.resultado p{margin:0;color:var(--gris);max-width:40ch}
+.votos{display:grid;gap:10px;width:100%;max-width:420px;text-align:left;margin-top:6px}
+.voto{display:grid;grid-template-columns:5rem 1fr 3rem;align-items:center;gap:10px;font-size:.8rem}
+.voto .pista{height:6px;background:var(--linea);overflow:hidden}
+.voto .pista i{display:block;height:100%;background:var(--granate);transition:width 1.4s var(--lento)}
+.voto b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.nota{font-size:.78rem;color:var(--gris);margin:0}
+
+/* Únete */
+.unete{background:var(--granate);color:var(--crema)}
+.unete .cab h2{color:var(--hueso)}
+.unete .cab p{color:rgba(231,219,200,.8)}
+.pasos{list-style:none;margin:0 auto 28px;padding:0;max-width:560px;display:grid;counter-reset:p;border-top:1px solid rgba(231,219,200,.25)}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:2.6rem 1fr;gap:14px;align-items:baseline;padding-block:16px;border-bottom:1px solid rgba(231,219,200,.25)}
+.pasos li::before{content:counter(p,upper-roman);font-family:var(--serif);font-size:1.6rem;color:var(--dorado)}
+.pasos b{display:block;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--hueso)}
+.pasos span{font-size:.9rem;color:rgba(231,219,200,.8)}
+.unete .btn{width:100%;max-width:560px;margin:0 auto;display:flex}
+.copiar{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:12px auto 0;border:1px solid rgba(231,219,200,.3);padding:12px 14px;font-size:.88rem}
+.copiar code{font-family:var(--sans);font-weight:500;color:var(--hueso);user-select:all}
+.copiar button{font:inherit;font-size:.74rem;background:none;border:1px solid var(--crema);color:var(--crema);border-radius:999px;padding:6px 14px;cursor:pointer}
+
+footer{background:var(--hueso)}
+footer .wrap{padding-block:56px 150px;display:grid;gap:16px;text-align:center;justify-items:center;font-size:.78rem;color:var(--gris)}
+footer .big{font-family:var(--serif);font-size:clamp(4rem,22vw,8.5rem);line-height:.8;letter-spacing:.2em;padding-left:.2em;color:var(--granate)}
+footer .lin{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;letter-spacing:.14em;text-transform:uppercase;font-size:.62rem}
+
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px;margin:22px auto 0}
+.tags button{font:inherit;font-size:.78rem;letter-spacing:.04em;background:transparent;color:var(--crema);border:1px solid rgba(231,219,200,.35);border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .5s,color .5s,transform .5s var(--lento)}
+.tags button:hover{background:var(--crema);color:var(--granate);transform:translateY(-2px)}
+.tags-nota{text-align:center;font-size:.72rem;color:rgba(231,219,200,.6);margin:10px 0 0}
+.bio{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--tinta);margin:0;max-width:30ch;line-height:1.35}
+/* Asistente */
+.asis-btn{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:46;width:58px;height:58px;padding:0;border-radius:50%;border:1px solid var(--dorado);background:var(--granate);cursor:pointer;box-shadow:0 14px 30px -10px rgba(73,4,16,.6);transition:transform .6s var(--lento)}
+.asis-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.asis-btn::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--dorado);opacity:0;animation:onda 3s ease-out infinite}
+@keyframes onda{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+.asis-btn:hover{transform:rotate(-10deg) scale(1.05)}
+.asis{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(152px + env(safe-area-inset-bottom,0px));z-index:47;max-width:390px;margin-left:auto;background:var(--hueso);border:1px solid var(--linea);box-shadow:0 30px 60px -20px rgba(31,11,15,.45);display:flex;flex-direction:column;max-height:min(60vh,520px);animation:abrir .6s var(--lento)}
+@keyframes abrir{from{transform:translateY(16px) scale(.97)}}
+.asis-cab{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--granate);color:var(--crema)}
+.asis-cab img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.asis-cab b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:500;line-height:1}
+.asis-cab small{font-size:.7rem;opacity:.8}
+.asis-cab button{margin-left:auto;background:none;border:0;color:var(--crema);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px}
+.asis-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 13px;font-size:.88rem;line-height:1.5}
+.msg.bot{background:#fff;border:1px solid var(--linea);align-self:flex-start}
+.msg.yo{background:var(--granate);color:#fff;align-self:flex-end}
+.msg a{color:var(--granate);font-weight:500}
+.rapidas{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0;background:#fff;border-top:1px solid var(--linea)}
+.rapidas button{font:inherit;font-size:.74rem;background:#fff;color:var(--granate);border:1px solid var(--linea);border-radius:999px;padding:6px 11px;cursor:pointer}
+.asis form{display:flex;gap:8px;padding:10px 14px 14px;background:#fff}
+.asis input{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--linea);padding:10px 12px;color:var(--tinta);background:#fff}
+.asis form button{font-family:var(--sans);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;background:var(--granate);color:#fff;border:0;padding:0 14px;cursor:pointer}
+
+/* Entrada lenta al hacer scroll */
+@supports (animation-timeline:view()){
+  .rv{animation:sube linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes sube{from{transform:translateY(46px)}}
+}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--dorado);outline-offset:3px}
+@media (min-width:820px){
+  .coleccion{grid-template-columns:repeat(3,1fr);gap:28px}
+  .felinos{grid-template-columns:1fr 1fr}
+  .letras{grid-template-columns:repeat(3,1fr);column-gap:28px}
+  .acciones{grid-template-columns:auto auto;justify-content:center}
+  .historia .wrap{grid-template-columns:1fr 1fr;align-items:center}
+  .historia .cab{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<div class="fondo" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <button class="hambur" id="abrirMenu" type="button" aria-expanded="false" aria-controls="menu"><i><b></b><b></b></i>Menú</button>
+    <a class="marca" href="#inicio">ZÜRS</a>
+    <a class="cab-ig" href="https://www.instagram.com/zurs.mz/" target="_blank" rel="noopener" aria-label="Instagram de ZÜRS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top"><span class="sup" style="color:var(--dorado)">ZÜRS · Madrid</span><button type="button" id="cerrarMenu">Cerrar ×</button></div>
+  <nav>
+    <a href="#inicio"><small>I</small>Inicio</a>
+    <a href="#coleccion"><small>II</small>Colección</a>
+    <a href="#recomendacion"><small>III</small>Recomendación</a>
+    <a href="#lookbook"><small>IV</small>Lookbook</a>
+    <a href="#madriz"><small>V</small>Madriz</a>
+    <a href="#historia"><small>VI</small>Historia</a>
+    <a href="https://www.instagram.com/zurs.mz/" target="_blank" rel="noopener"><small>VII</small>Instagram</a>
+  </nav>
+  <p class="menu-pie">More than a game</p>
+</div>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <p class="sup">Camisetas de fútbol · Madrid con Z</p>
+      <h1 class="serif">ERA-01<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> · ZÜRS, camisetas de fútbol y marca de ropa deportiva de Madrid con Z</span></h1>
+      <p class="lema">More than a game</p>
+      <div class="escena" id="escena" aria-label="Las tres camisetas ERA-01 con la tela en movimiento. Arrastra para moverlas.">
+        <canvas id="tela"></canvas>
+        <span class="toca" id="toca">Toca y arrastra la camiseta</span>
+      </div>
+      <div class="nombre" id="nombre" aria-live="polite"><b id="nomColor">Granate</b><span id="nomTipo">La de casa</span></div>
+      <div class="selector" role="group" aria-label="Elegir camiseta">
+        <button class="punto" type="button" data-go="0" aria-pressed="true" aria-label="Granate"><i style="background:#490410"></i></button>
+        <button class="punto" type="button" data-go="1" aria-pressed="false" aria-label="Crema"><i style="background:#E7DBC8"></i></button>
+        <button class="punto" type="button" data-go="2" aria-pressed="false" aria-label="Azul"><i style="background:#22325a"></i></button>
+      </div>
+      <div class="barra" aria-hidden="true"><i id="progreso"></i></div>
+      <div class="acciones">
+        <a class="btn btn-lleno" href="https://ig.me/m/zurs.mz" target="_blank" rel="noopener">Únete al primer drop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-borde" href="#recomendacion">¿Cuál es la tuya?</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="coleccion">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="sup">La colección</p>
+        <h2 class="serif">Tres camisetas.<br><em>Una era.</em></h2>
+        <p>Camisetas de fútbol de ZÜRS, la marca deportiva de Madrid con Z: fútbol de toda la vida con acabado de casa de lujo. Toca cada camiseta para girarla.</p>
+      </div>
+      <div class="coleccion">
+        <article class="pieza rv">
+          <div class="vitrina tilt"><img src="img/era01_granate.webp" alt="ERA-01 granate" loading="lazy"></div>
+          <p class="sup">Nº I · Casa</p><h3>Granate</h3><p>Cuello polo crema y logo MZ dorado.</p>
+          <a class="btn btn-borde" href="https://ig.me/m/zurs.mz" target="_blank" rel="noopener">La quiero</a>
+        </article>
+        <article class="pieza rv">
+          <div class="vitrina tilt"><img src="img/era01_crema.webp" alt="ERA-01 crema" loading="lazy"></div>
+          <p class="sup">Nº II · Fuera</p><h3>Crema</h3><p>Mangas granate y logo MZ granate.</p>
+          <a class="btn btn-borde" href="https://ig.me/m/zurs.mz" target="_blank" rel="noopener">La quiero</a>
+        </article>
+        <article class="pieza rv">
+          <div class="vitrina tilt"><img src="img/era01_azul.webp" alt="ERA-01 azul" loading="lazy"></div>
+          <p class="sup">Nº III · Tercera</p><h3>Azul</h3><p>Marino y crema, logo MZ plateado.</p>
+          <a class="btn btn-borde" href="https://ig.me/m/zurs.mz" target="_blank" rel="noopener">La quiero</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s recom" id="recomendacion">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="sup">Recomendación</p>
+        <h2 class="serif">¿Cuál es la tuya?</h2>
+        <p>Tres preguntas y te decimos qué ERA-01 va contigo. Luego cuéntanos tu elección por Instagram y nos ayudas a decidir el próximo drop.</p>
+      </div>
+      <form class="quiz" id="quiz">
+        <fieldset class="preg">
+          <legend><small>Pregunta I</small>¿Qué colores te pones más?</legend>
+          <div class="opciones">
+            <label class="op"><input type="radio" name="tono" id="t1" value="oscuro" required><span><i style="background:#490410"></i>Oscuros</span></label>
+            <label class="op"><input type="radio" name="tono" id="t2" value="claro"><span><i style="background:#E7DBC8"></i>Claros</span></label>
+            <label class="op"><input type="radio" name="tono" id="t3" value="contraste"><span><i style="background:linear-gradient(90deg,#22325a 50%,#E7DBC8 50%)"></i>Con contraste</span></label>
+            <label class="op"><input type="radio" name="tono" id="t4" value="todo"><span><i style="background:#D0B27C"></i>De todo</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="preg">
+          <legend><small>Pregunta II</small>¿Qué estilo te va?</legend>
+          <div class="opciones">
+            <label class="op"><input type="radio" name="estilo" id="e1" value="retro" required><span>Retro de los 90</span></label>
+            <label class="op"><input type="radio" name="estilo" id="e2" value="moderno"><span>Moderno y técnico</span></label>
+            <label class="op"><input type="radio" name="estilo" id="e3" value="elegante"><span>Elegante, para salir</span></label>
+            <label class="op"><input type="radio" name="estilo" id="e4" value="barrio"><span>Barrio puro</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="preg">
+          <legend><small>Pregunta III</small>¿Qué quieres en el próximo drop?</legend>
+          <div class="opciones">
+            <label class="op"><input type="radio" name="proximo" id="p1" value="chandal" required><span>Chándal</span></label>
+            <label class="op"><input type="radio" name="proximo" id="p2" value="sudadera"><span>Sudadera</span></label>
+            <label class="op"><input type="radio" name="proximo" id="p3" value="manga_larga"><span>Camiseta de manga larga</span></label>
+            <label class="op"><input type="radio" name="proximo" id="p4" value="gorra"><span>Gorra</span></label>
+          </div>
+        </fieldset>
+        <button class="btn btn-lleno" type="submit">Ver mi camiseta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <div class="resultado" id="resultado" hidden>
+          <p class="sup" style="color:var(--dorado)">Tu ERA-01</p>
+          <img id="resImg" src="img/era01_granate.webp" alt="">
+          <h3 id="resNom">Granate</h3>
+          <p id="resTxt"></p>
+          <a class="btn btn-lleno" href="https://ig.me/m/zurs.mz" target="_blank" rel="noopener">Reservar en la lista</a>
+          <div class="votos" id="votos" hidden>
+            <p class="sup" style="color:var(--gris);text-align:center">Lo que elige la gente</p>
+            <div class="voto"><span>Granate</span><div class="pista"><i id="vg" style="width:0"></i></div><b id="ng">0%</b></div>
+            <div class="voto"><span>Crema</span><div class="pista"><i id="vc" style="width:0"></i></div><b id="nc">0%</b></div>
+            <div class="voto"><span>Azul</span><div class="pista"><i id="va" style="width:0"></i></div><b id="na">0%</b></div>
+          </div>
+          <p class="nota" id="nota"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="s" id="lookbook">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="sup">Lookbook</p>
+        <h2 class="serif">En la calle.</h2>
+        <p>Donde tiene que estar: en la pista, en el bus, en la escalera de casa.</p>
+      </div>
+      <div class="tira" tabindex="0" aria-label="Fotos de campaña, desliza para ver más">
+        <figure class="foto-l"><img src="img/escaleras.jpg" alt="Chicos con la ERA-01 granate en la escalera de un bloque" loading="lazy"><figcaption>Granate · El bloque</figcaption></figure>
+        <figure class="foto-l"><img src="img/crema_gente.jpg" alt="La ERA-01 crema rodeada de gente" loading="lazy"><figcaption>Crema · La gente</figcaption></figure>
+        <figure class="foto-l"><img src="img/azul_tiza.jpg" alt="La ERA-01 azul bajo un foco, rodeada de tiza" loading="lazy"><figcaption>Azul · La escena</figcaption></figure>
+        <figure class="foto-l"><img src="img/bus.jpg" alt="La ERA-01 granate en un asiento de autobús" loading="lazy"><figcaption>Granate · De camino</figcaption></figure>
+        <figure class="foto-l"><img src="img/crema_grupo.jpg" alt="Grupo con la ERA-01 crema" loading="lazy"><figcaption>Crema · El equipo</figcaption></figure>
+      </div>
+      <p class="desliza">Desliza</p>
+      <div class="mosaico">
+        <figure class="ancha rv"><img src="img/pista.jpg" alt="Dos jóvenes con la ERA-01 granate en una pista" loading="lazy"></figure>
+        <figure class="alta rv"><img src="img/detalle_granate.jpg" alt="Detalle del cuello y el logo de la granate" loading="lazy"></figure>
+        <figure class="alta rv"><img src="img/azul_manos.jpg" alt="Manos sujetando la ERA-01 azul" loading="lazy"></figure>
+        <figure class="ancha rv"><img src="img/crema_detalles.jpg" alt="Detalles de la ERA-01 crema" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="s madriz" id="madriz">
+    <div class="wrap">
+      <svg class="bandera" viewBox="0 0 300 200" role="img" aria-label="Bandera de la Comunidad de Madrid">
+        <rect width="300" height="200" fill="#C8102E"/>
+        <defs><path id="st" d="M0,-11 L2.6,-3.6 10.5,-3.4 4.2,1.4 6.5,8.9 0,4.5 -6.5,8.9 -4.2,1.4 -10.5,-3.4 -2.6,-3.6Z" fill="#fff"/></defs>
+        <use href="#st" x="105" y="78"/><use href="#st" x="135" y="78"/><use href="#st" x="165" y="78"/><use href="#st" x="195" y="78"/>
+        <use href="#st" x="120" y="112"/><use href="#st" x="150" y="112"/><use href="#st" x="180" y="112"/>
+      </svg>
+      <p class="sup">De dónde somos</p>
+      <h2 class="spray" aria-label="Madriz">Madri<span class="z">Z</span></h2>
+      <div class="goteo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="tag">Madrid con Z</p>
+      <p class="txt">Aquí no se dice Madrid, se dice Madriz. ZÜRS es una marca de ropa deportiva de Madrid con Z: de Manuel Becerra para todos los barrios.</p>
+      <span class="sello">ZÜRS · ERA-01 · Madrid Collection</span>
+    </div>
+  </section>
+
+  <section class="s historia" id="historia">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="sup">Nuestra historia</p>
+        <h2 class="serif">Entre dos barrios.</h2>
+      </div>
+      <div class="hist-foto rv"><img src="img/nino_mz.jpg" alt="Ilustración de un niño jugando al fútbol en una calle de barrio con el logo MZ" loading="lazy"></div>
+      <div class="texto rv">
+        <div class="barrios"><div><b>El pijo</b><span>donde se vestía caro</span></div><hr><div><b>El barrio</b><span>donde se jugaba de verdad</span></div></div>
+        <p>ZÜRS nace de crecer en medio. A un lado, un barrio pijo: ropa cara, colores de lujo, marcas que parecían hechas para otros. Al otro, el barrio humilde: la pista, los colegas, el partido hasta que se hacía de noche.</p>
+        <p>Por eso hacemos <strong>ropa premium para la gente de barrio</strong>. El granate, el crema y el dorado eran los colores de lo que no era para nosotros. Llevarlos es nuestra forma de protestar.</p>
+        <p class="cita">El lujo también es del barrio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="mz">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="sup">El logo</p>
+        <h2 class="serif">Qué significa MZ.</h2>
+      </div>
+      <div class="mz3d"><img src="img/logo3d_crema.jpg" alt="Logo MZ de ZÜRS en 3D, granate con borde dorado" loading="lazy"></div>
+      <div class="letras rv">
+        <div class="letra"><span class="k">M</span><div><h3>Mi</h3><p>Mi barrio, mi gente, mi forma de vestir. La marca es de quien la lleva.</p></div></div>
+        <div class="letra"><span class="k">M</span><div><h3>Mino</h3><p>Por mi abuelo Domingo. La M también es suya.</p></div></div>
+        <div class="letra"><span class="k">Z</span><div><h3>Madrid con Z</h3><p>Como se dice aquí. Madriz, de la calle para la calle.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="manada">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="sup">Las mascotas</p>
+        <h2 class="serif">La manada.</h2>
+        <p>Dos felinos, dos barrios, una misma marca.</p>
+      </div>
+      <div class="felinos">
+        <article class="felino nieve rv"><p class="sup">I · El de arriba</p><h3>Leopardo de las nieves</h3><p>Elegante, frío y difícil de ver. El lado lujoso de ZÜRS.</p></article>
+        <article class="felino pantera rv"><p class="sup">II · La de la calle</p><h3>Pantera negra</h3><p>Fuerte, de noche, sin pedir permiso. El lado del barrio.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s unete" id="unete">
+    <div class="wrap">
+      <div class="cab rv">
+        <p class="sup">Lista de espera</p>
+        <h2 class="serif">Únete al primer drop.</h2>
+        <p>Aún no hay tienda online. El primer drop será corto y la lista entra antes que nadie.</p>
+      </div>
+      <ol class="pasos">
+        <li><div><b>Abre nuestro Instagram</b><span>El botón te lleva directo a los mensajes.</span></div></li>
+        <li><div><b>Escribe “DROP”, color y talla</b><span>Granate, crema o azul. De la S a la XXL.</span></div></li>
+        <li><div><b>Te avisamos primero</b><span>Antes de que salga para todo el mundo.</span></div></li>
+      </ol>
+      <a class="btn btn-crema" href="https://ig.me/m/zurs.mz" target="_blank" rel="noopener">Escribir por Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <div class="copiar"><span>Búscanos: <code id="handle">@zurs.mz</code></span><button type="button" id="copy">Copiar</button></div>
+      <div class="tags" id="tags" aria-label="Hashtags de ZÜRS, toca para copiar">
+        <button type="button">#ZURS</button><button type="button">#MadridConZ</button><button type="button">#camisetasdefutbol</button><button type="button">#marcadeportiva</button><button type="button">#ropadeportiva</button>
+      </div>
+      <p class="tags-nota" id="tagsNota">Sube tu foto con la ERA-01 y usa nuestros hashtags. Toca uno para copiarlo.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo_mz_dorado.svg" alt="" style="width:64px">
+    <div class="big">ZÜRS</div>
+    <p class="bio">Marca deportiva de Madrid con Z. Camisetas de fútbol premium para el barrio.</p>
+    <p style="margin:0;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase">More than a game · #ZURS #MadridConZ</p>
+    <div class="lin"><a href="https://www.instagram.com/zurs.mz/" target="_blank" rel="noopener">Instagram</a><span>Madrid · 2026</span></div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Accesos rápidos">
+  <a href="#inicio" data-sec="inicio" class="activo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a>
+  <a href="#coleccion" data-sec="coleccion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2.5 3-4 3S9 5 8 3z"/></svg>Colección</a>
+  <a href="#recomendacion" data-sec="recomendacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Para ti</a>
+  <a href="https://www.instagram.com/zurs.mz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg>Instagram</a>
+</nav>
+
+<button class="asis-btn" id="asisBtn" type="button" aria-label="Abrir asistente ZÜRS" aria-expanded="false"><img src="img/logo3d_boton.jpg" alt=""></button>
+<div class="asis" id="asis" hidden role="dialog" aria-label="Asistente ZÜRS">
+  <div class="asis-cab"><img src="img/logo3d_boton.jpg" alt=""><div><b>Asistente MZ</b><small>Dudas sobre ZÜRS y el drop</small></div><button type="button" id="asisX" aria-label="Cerrar">×</button></div>
+  <div class="asis-log" id="log" aria-live="polite"></div>
+  <div class="rapidas" id="rapidas"></div>
+  <form id="asisForm"><input id="asisIn" type="text" placeholder="Escribe tu pregunta" autocomplete="off" aria-label="Tu pregunta"><button type="submit">Enviar</button></form>
+</div>
+
+<script>
+(function(){
+var DM='https://ig.me/m/zurs.mz';
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== Menú ===== */
+var menu=document.getElementById('menu'),abrirM=document.getElementById('abrirMenu');
+function setMenu(v){menu.classList.toggle('abierto',v);menu.setAttribute('aria-hidden',!v);abrirM.setAttribute('aria-expanded',v)}
+abrirM.onclick=function(){setMenu(true)};
+document.getElementById('cerrarMenu').onclick=function(){setMenu(false)};
+menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+
+/* ===== Barra inferior: sección activa ===== */
+var dockLinks=[].slice.call(document.querySelectorAll('.dock a[data-sec]'));
+var secs=dockLinks.map(function(a){return document.getElementById(a.dataset.sec)});
+addEventListener('scroll',function(){
+  var y=innerHeight*.4,act=0;
+  secs.forEach(function(s,k){if(s&&s.getBoundingClientRect().top<y)act=k});
+  dockLinks.forEach(function(a,k){a.classList.toggle('activo',k===act)});
+},{passive:true});
+
+/* ===== Camisetas que cuelgan de unas manos ===== */
+var DATOS=[
+ {src:'img/era01_granate.webp',w:676,h:680,p1:[202,67],p2:[446,39],color:'Granate',tipo:'La de casa'},
+ {src:'img/era01_crema.webp',w:676,h:681,p1:[202,69],p2:[446,42],color:'Crema',tipo:'La de fuera'},
+ {src:'img/era01_azul.webp',w:676,h:672,p1:[202,61],p2:[446,34],color:'Azul',tipo:'La tercera'}
+];
+var CICLO=12000, PASE=2600;
+var cv=document.getElementById('tela'),ctx=cv.getContext('2d'),esc=document.getElementById('escena');
+var W=0,H=0,dpr=Math.min(devicePixelRatio||1,2);
+DATOS.forEach(function(d){d.img=new Image();d.img.src=d.src});
+function medir(){var r=esc.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+addEventListener('resize',medir);medir();
+
+// cada "percha" lleva una camiseta y sus manos
+function Percha(i){return{i:i,x:0,vx:0,ang:0,va:0,ola:0,t0:performance.now()}}
+var actual=Percha(0),saliente=null,trans=null,ultimo=performance.now(),ciclo0=ultimo;
+var arr={on:false,x0:0,dx:0,vx:0,lx:0,lt:0};
+
+function easeIO(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+
+function ir(k){
+  k=((k%3)+3)%3; if(trans||k===actual.i)return;
+  var dir=k>actual.i||(actual.i===2&&k===0)?1:-1;
+  saliente=actual; actual=Percha(k); actual.t0=performance.now();
+  trans={t0:performance.now(),dir:dir};
+  ciclo0=performance.now();
+  document.querySelectorAll('.punto').forEach(function(p,j){p.setAttribute('aria-pressed',j===k)});
+  var n=document.getElementById('nombre');n.classList.add('cambia');
+  setTimeout(function(){document.getElementById('nomColor').textContent=DATOS[k].color;document.getElementById('nomTipo').textContent=DATOS[k].tipo;n.classList.remove('cambia')},700);
+}
+document.querySelectorAll('.punto').forEach(function(p){p.onclick=function(){ir(+p.dataset.go)}});
+
+// arrastrar = tocar la tela
+esc.addEventListener('pointerdown',function(e){arr.on=true;arr.x0=e.clientX;arr.lx=e.clientX;arr.lt=performance.now();arr.dx=0;document.getElementById('toca').hidden=true;try{esc.setPointerCapture(e.pointerId)}catch(_){}});
+esc.addEventListener('pointermove',function(e){if(!arr.on)return;var t=performance.now();arr.vx=(e.clientX-arr.lx)/Math.max(1,t-arr.lt)*16;arr.lx=e.clientX;arr.lt=t;arr.dx=e.clientX-arr.x0});
+function soltar(){if(!arr.on)return;arr.on=false;if(Math.abs(arr.dx)>W*.28){ir(actual.i+(arr.dx<0?1:-1))}else{actual.vx+=arr.vx*.6}arr.dx=0}
+esc.addEventListener('pointerup',soltar);esc.addEventListener('pointercancel',soltar);esc.addEventListener('pointerleave',soltar);
+
+var MANO=new Image();
+var PINZA=[7,68];
+function mano(c,x,y,lado,esc,rot,t){
+  // mano real que pellizca la tela; el brazo sube hacia fuera
+  if(!MANO.complete||!MANO.naturalWidth)return;
+  c.save();c.translate(x,y);c.rotate(rot);
+  if(lado<0)c.scale(-1,1);
+  c.rotate(-1.05+Math.sin(t/1900)*.02);c.scale(esc,esc);
+  c.shadowColor='rgba(31,11,15,.3)';c.shadowBlur=18;c.shadowOffsetY=10;
+  c.drawImage(MANO,-PINZA[0]-4,-PINZA[1]+6,MANO.naturalWidth,MANO.naturalHeight);
+  c.restore();
+}
+function cl(v){return v<0?0:v>1?1:v}
+function pintar(p,t,alpha){
+  var d=DATOS[p.i]; if(!d.img.complete||!d.img.naturalWidth)return;
+  var e=t-p.t0;
+  // 1) las manos bajan  2) pellizcan  3) levantan la camiseta
+  var pinza=0, sube=1;
+  var s=Math.min(W*.86,470)/d.w;
+  var mx=(d.p1[0]+d.p2[0])/2,my=(d.p1[1]+d.p2[1])/2;
+  var a0=Math.atan2(d.p2[1]-d.p1[1],d.p2[0]-d.p1[0]);
+  var sy=.7+.3*sube;
+  var px=W/2+p.x, py=H*(.56-.36*sube);
+  var rot=-a0*sube+p.ang*sube;
+  ctx.save();ctx.globalAlpha=alpha*cl(e/600+.15);
+  // sombra en el suelo: pegada cuando está apoyada, más grande y suave al subir
+  var sw=d.w*s*(.55-.08*sube)*(1-Math.min(.3,Math.abs(p.ang)));
+  var gs=ctx.createRadialGradient(px,H*.93,2,px,H*.93,sw);gs.addColorStop(0,'rgba(31,11,15,'+(.32-.12*sube)+')');gs.addColorStop(1,'rgba(31,11,15,0)');
+  ctx.fillStyle=gs;ctx.beginPath();ctx.ellipse(px+p.ang*60,H*.93,sw,14+6*(1-sube),0,0,7);ctx.fill();
+  ctx.save();
+  ctx.translate(px,py);ctx.rotate(rot);ctx.scale(s,s*sy);ctx.translate(-mx,-my);
+  var sacudida=0;
+  var amp=((5+p.ola)*(.35+.65*sube)+sacudida)/s, paso=2, fase=t*2*Math.PI/CICLO*5;
+  var tir=(arr.on&&p===actual)?arr.dx/s:0;
+  for(var y=0;y<d.h;y+=paso){
+    var rel=Math.max(0,(y-my)/(d.h-my));
+    var off=amp*Math.pow(rel,1.25)*Math.sin(y*.018-fase)+amp*.4*Math.pow(rel,2)*Math.sin(y*.041+fase*1.7)+tir*.35*rel*rel;
+    var esq=1+.012*Math.sin(fase+y*.01)*rel;
+    ctx.drawImage(d.img,0,y,d.w,paso,off+(1-esq)*d.w/2,y,d.w*esq,paso+1.4);
+  }
+  ctx.restore();
+  ctx.restore();
+}
+
+function fisica(p,dt,objetivoX,t){
+  var px0=p.x;
+  p.x=objetivoX;
+  var vel=(p.x-px0)/Math.max(dt,1)*16;
+  p.vx+=(vel-p.vx)*.2;
+  var vaiven=reduce?0:Math.sin(t*2*Math.PI/CICLO)*.05+Math.sin(t*2*Math.PI/(CICLO*.53))*.015;
+  var drag=(arr.on&&p===actual)?arr.dx*.0016:0;
+  var meta=-p.vx*.014+vaiven+drag;
+  p.va+=(meta-p.ang)*.06; p.va*=.9; p.ang+=p.va;
+  p.ola+=((reduce?0:6)+Math.min(40,Math.abs(p.vx)*1.4+Math.abs(drag)*120)-p.ola)*.08;
+}
+
+function frame(t){
+  var dt=t-ultimo;ultimo=t;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  if(trans){
+    var k=Math.min(1,(t-trans.t0)/PASE),e=easeIO(k);
+    fisica(saliente,dt,-trans.dir*W*1.15*e,t);
+    fisica(actual,dt,trans.dir*W*1.15*(1-e),t);
+    pintar(saliente,t,1);pintar(actual,t,1);
+    if(k>=1){trans=null;saliente=null}
+  }else{
+    fisica(actual,dt,0,t);pintar(actual,t,1);
+    if(!reduce&&!arr.on&&t-ciclo0>CICLO)ir(actual.i+1);
+  }
+  document.getElementById('progreso').style.transform='scaleX('+Math.min(1,(t-ciclo0)/CICLO)+')';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ===== Inclinación al tocar en la colección ===== */
+document.querySelectorAll('.tilt').forEach(function(el){
+  var img=el.querySelector('img');
+  function mover(cx,cy){var r=el.getBoundingClientRect(),x=(cx-r.left)/r.width-.5,y=(cy-r.top)/r.height-.5;img.style.animationPlayState='paused';img.style.transform='rotateY('+(x*40)+'deg) rotateX('+(-y*20)+'deg) scale(1.04)'}
+  el.addEventListener('pointermove',function(e){mover(e.clientX,e.clientY)});
+  function fin(){img.style.transform='';img.style.animationPlayState=''}
+  el.addEventListener('pointerleave',fin);el.addEventListener('pointerup',fin);el.addEventListener('pointercancel',fin);
+});
+
+/* ===== Recomendación y votos ===== */
+var REC={
+  granate:{img:'img/era01_granate.webp',nom:'Granate',txt:'La de casa. Elegante y de barrio a la vez: cuello polo crema y logo dorado.'},
+  crema:{img:'img/era01_crema.webp',nom:'Crema',txt:'La de fuera. Clara, limpia y con las mangas granate. Para destacar sin gritar.'},
+  azul:{img:'img/era01_azul.webp',nom:'Azul',txt:'La tercera. Marino y crema con detalles plateados. La más moderna de las tres.'}
+};
+function recomendar(tono,estilo){
+  var p={granate:0,crema:0,azul:0};
+  if(tono==='oscuro')p.granate+=2;if(tono==='claro')p.crema+=2;if(tono==='contraste')p.azul+=2;if(tono==='todo'){p.granate++;p.crema++;p.azul++}
+  if(estilo==='retro'){p.granate++;p.crema++}if(estilo==='moderno')p.azul+=2;if(estilo==='elegante')p.crema+=1.5;if(estilo==='barrio')p.granate+=1.5;
+  return Object.keys(p).sort(function(a,b){return p[b]-p[a]})[0];
+}
+var dbP=null,userP=null,suscrito=false;
+function pintarVotos(snap){
+  var c={granate:0,crema:0,azul:0},n=0;
+  snap.docs.forEach(function(d){var v=d.data()||{};if(c.hasOwnProperty(v.color)){c[v.color]++;n++}});
+  if(!n)return;
+  [['granate','g'],['crema','c'],['azul','a']].forEach(function(x){var pc=Math.round(c[x[0]]*100/n);document.getElementById('v'+x[1]).style.width=pc+'%';document.getElementById('n'+x[1]).textContent=pc+'%'});
+  document.getElementById('votos').hidden=false;
+  document.getElementById('nota').textContent=n===1?'1 persona ha respondido.':n+' personas han respondido.';
+}
+document.getElementById('quiz').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var f=new FormData(this),tono=f.get('tono'),estilo=f.get('estilo'),proximo=f.get('proximo');
+  var r=recomendar(tono,estilo),R=REC[r];
+  document.getElementById('resImg').src=R.img;document.getElementById('resImg').alt='ERA-01 '+R.nom;
+  document.getElementById('resNom').textContent=R.nom;document.getElementById('resTxt').textContent=R.txt;
+  var res=document.getElementById('resultado');res.hidden=false;res.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  var nota=document.getElementById('nota');
+  try{localStorage.setItem('zurs_quiz',JSON.stringify({tono:tono,estilo:estilo,proximo:proximo}))}catch(_){}
+  try{
+    var db=await dbP,user=await userP;
+    if(!db||!user){nota.textContent='Cuéntanos tu elección por Instagram y la sumamos.';return}
+    var id=await user.id();
+    await db.doc('votes/'+id).set({color:r,tono:tono,estilo:estilo,proximo:proximo,at:Date.now()});
+    if(!suscrito){suscrito=true;db.collection('votes').onSnapshot(pintarVotos,function(){})}
+  }catch(err){nota.textContent='No hemos podido guardar tu voto aquí. Cuéntanoslo por Instagram.'}
+});
+if(window.claude&&claude.use){dbP=claude.use('db');userP=claude.use('user')}else{dbP=Promise.resolve(null);userP=Promise.resolve(null)}
+
+/* ===== Copiar usuario ===== */
+document.getElementById('copy').addEventListener('click',function(){
+  var b=this,h=document.getElementById('handle');
+  function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar'},1800)}
+  function sel(){var r=document.createRange();r.selectNodeContents(h);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Mantén y copia'}
+  try{navigator.clipboard.writeText(h.textContent).then(ok,sel)}catch(e){sel()}
+});
+
+
+/* ===== Hashtags: tocar para copiar ===== */
+document.querySelectorAll('#tags button').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.textContent,n=document.getElementById('tagsNota');
+  function ok(){n.textContent=t+' copiado. Úsalo en tu post.'}
+  function no(){n.textContent='Mantén pulsado para copiar '+t+'.'}
+  try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}
+})});
+/* ===== Asistente ===== */
+var A=[
+ {q:'¿Cuándo sale?',k:['cuando','sale','salida','fecha','lanz','drop'],a:'Estamos con las muestras de las camisetas. Aún no hay fecha cerrada. Si te apuntas a la lista, te avisamos antes que a nadie.'},
+ {q:'¿Cuánto cuesta?',k:['precio','cuesta','cuanto','vale','pagar','euro','€'],a:'El precio todavía no está cerrado. La gente de la lista lo sabrá primero.'},
+ {q:'Tallas',k:['talla','tallas','size','medida','xl','xxl'],a:'Habrá de la S a la XXL, con un corte un poco holgado. Cuando llegue la muestra publicaremos la tabla de medidas.'},
+ {q:'¿Cuál me pega?',k:['cual','recomien','pega','elegir','color','colores'],a:'Haz el test de tres preguntas y te decimos cuál va contigo: <a href="#recomendacion">ir al test</a>.'},
+ {q:'¿Cómo me apunto?',k:['apunt','lista','reserv','comprar','quiero','pedir'],a:'Escríbenos por Instagram la palabra DROP con el color y tu talla. <a href="'+DM+'" target="_blank" rel="noopener">Abrir mensajes</a>.'},
+ {q:'Envíos',k:['envio','enviar','casa','madrid','españa','llega'],a:'Somos de Madrid. Las condiciones de envío las contaremos con el drop. Si tienes una duda concreta, pregúntanos por Instagram.'},
+ {q:'¿Qué es MZ?',k:['mz','logo','significa','zurs','marca','quien'],a:'M de “mi” y de Mino, por el abuelo Domingo. Z de Madrid con Z. ZÜRS es ropa premium para la gente de barrio.'},
+ {q:'Hablar con alguien',k:['hablar','persona','contact','ayuda','problema','instagram'],a:'Claro. Escríbenos por Instagram y te responde el equipo: <a href="'+DM+'" target="_blank" rel="noopener">@zurs.mz</a>.'}
+];
+var log=document.getElementById('log'),pan=document.getElementById('asis'),btn=document.getElementById('asisBtn'),rap=document.getElementById('rapidas'),inp=document.getElementById('asisIn');
+function msg(t,q){var d=document.createElement('div');d.className='msg '+q;if(q==='bot')d.innerHTML=t;else d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function responder(t){msg(t,'yo');var s=norm(t),m=null,pt=0;A.forEach(function(r){var p=0;r.k.forEach(function(k){if(s.indexOf(norm(k))>-1)p++});if(p>pt){pt=p;m=r}});setTimeout(function(){msg(m?m.a:'No tengo esa respuesta todavía. Escríbenos por Instagram y te contestamos: <a href="'+DM+'" target="_blank" rel="noopener">abrir mensajes</a>.','bot')},400)}
+A.forEach(function(r){var b=document.createElement('button');b.type='button';b.textContent=r.q;b.onclick=function(){responder(r.q)};rap.appendChild(b)});
+var ini=false;
+function abrir(v){pan.hidden=!v;btn.setAttribute('aria-expanded',v);if(v&&!ini){ini=true;msg('Hola, soy el asistente de ZÜRS. Pregúntame lo que quieras sobre las camisetas o el primer drop.','bot')}}
+btn.onclick=function(){abrir(pan.hidden)};
+document.getElementById('asisX').onclick=function(){abrir(false)};
+log.addEventListener('click',function(e){if(e.target.matches('a[href^="#"]'))abrir(false)});
+document.getElementById('asisForm').addEventListener('submit',function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value='';responder(t)});
+})();
+</script>
+
+</body>
+</html>

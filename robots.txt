@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danielnietomino-debug.github.io/Zurs-/sitemap.xml
