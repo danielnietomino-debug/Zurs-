@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ZÜRS</title>
-<meta name="claude:search" content="App de la marca deportiva ZÜRS de Madrid: tienda minimalista con la colección ERA-01, reserva de los 23 dorsales, un feed vertical de vídeos de mentalidad con la libélula, un chat global para ayudarse con la mentalidad con una IA consejera (la Libélula) y un buzón de ideas para el próximo drop. Fondo crema, granate y dorado, estilo lujo de barrio. Muestra una frase motivacional cada hora y una cita pequeña cada día.">
+<meta name="claude:search" content="App de la marca deportiva ZÜRS de Madrid: tienda minimalista con la colección ERA-01, reserva de los 23 dorsales, un feed vertical de vídeos de mentalidad con la libélula, un chat global para ayudarse con la mentalidad con una IA consejera (la Libélula) y un buzón de ideas para el próximo drop. La gente puede subir su propio contenido de motivación, que se revisa antes de publicarse. Fondo crema, granate y dorado, estilo lujo de barrio. Muestra una frase motivacional cada hora y una cita pequeña cada día.">
 <meta name="theme-color" content="#EDE3D3">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="icon" href="img/icon-180.png">
@@ -169,9 +169,10 @@ textarea{min-height:88px;resize:vertical}
 .txt{padding:28px 24px 40px;text-align:center;background:#070505 url(img/libelula-full.jpg) center/cover;align-items:end}
 .txt p{font-family:Anton;text-transform:uppercase;font-size:clamp(32px,9vw,46px);line-height:1.04;margin:0 0 10px;text-shadow:0 2px 18px #000}
 .txt small{color:var(--au2);font-weight:600;font-size:14px}
+.upl{position:absolute;top:14px;left:14px;z-index:3;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(208,178,124,.7);background:rgba(11,7,8,.6);backdrop-filter:blur(8px);color:#f5eee3;font-weight:700;font-size:13px;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 14px -6px #000}
 .snd{position:absolute;top:14px;right:14px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(0,0,0,.5);color:#fff;font-weight:600;font-size:13px}
 </style>
-<section class="v" id="v-mente" aria-label="Mentalidad"><div class="feed" id="feed"></div></section>
+<section class="v" id="v-mente" aria-label="Mentalidad" style="position:relative"><button class="upl" id="uplBtn" type="button">+ Subir motivación</button><div class="feed" id="feed"></div></section>
 
 <!-- CHAT -->
 <style>
@@ -396,13 +397,23 @@ $('brand').onclick=()=>go('tienda');
 /* ---------- mentalidad feed ---------- */
 const FEED=[{v:'reel',t:'¿Manga larga o manga corta?',p:'La historia de 1954 que cambió las camisetas.'},{q:'Grandeza desde el barro.',s:'ZÜRS'},{v:'pique',t:'Le diseñé la tercera al Andorra',p:'Una propuesta para Piqué.'},{q:CITAS[0][0],s:CITAS[0][1]},{v:'granate',t:'ERA-01 Granate',p:'Cuello polo, raglán, frase por dentro.'},{q:'Esto no ha terminado aún.',s:'La frase del puño'},{v:'crema',t:'ERA-01 Crema',p:'El barro también brilla.'},{q:CITAS[12][0],s:CITAS[12][1]},{v:'marino',t:'ERA-01 Azul marino',p:'La noche de Madrid.'},{q:'No hay dos sin tres. Si te levantaste una vez, vuelve a hacerlo.',s:'Dorsal 23'}];
 const likes=ls.get('likes',{});
-$('feed').innerHTML=FEED.map((f,i)=>f.v?`<div class="it" data-i="${i}"><video src="vid/${f.v}.mp4" poster="vid/${f.v}.jpg" playsinline muted loop preload="metadata"></video><button class="snd" data-snd>Activar sonido</button><div class="ov"><h3>${esc(f.t)}</h3><p>${esc(f.p)}</p></div><div class="side"><button data-like="${i}" aria-label="Me gusta" aria-pressed="${!!likes[i]}"><svg width="24" height="24" viewBox="0 0 24 24" fill="${likes[i]?'#D0B27C':'none'}" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button><button data-go="chat" aria-label="Comentar en el vestuario"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button></div></div>`
-:`<div class="it txt" data-i="${i}"><div><p>${esc(f.q)}</p><small>${esc(f.s)}</small></div></div>`).join('');
-let muted=true;
+let muted=true,community=[];
 const vids=()=>[...document.querySelectorAll('#feed video')];
 function pauseAll(){vids().forEach(v=>v.pause())}
 const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target.querySelector('video');if(!v)return;if(en.isIntersecting&&en.intersectionRatio>.6&&$('v-mente').classList.contains('on')){v.muted=muted;v.play().catch(()=>{})}else v.pause()}),{root:$('feed'),threshold:[0,.6,1]});
-document.querySelectorAll('#feed .it').forEach(el=>io.observe(el));
+const blob=u=>typeof u==='string'&&/^\/_blob\/[A-Za-z0-9_-]+$/.test(u)?u:'';
+const sideBtns=k=>`<div class="side"><button data-like="${k}" aria-label="Me gusta" aria-pressed="${!!likes[k]}"><svg width="24" height="24" viewBox="0 0 24 24" fill="${likes[k]?'#D0B27C':'none'}" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button><button data-go="chat" aria-label="Comentar en el vestuario"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button></div>`;
+function renderFeed(){const items=[...FEED];community.forEach((c,k)=>items.splice(Math.min(items.length,1+k*2),0,c));
+ io.disconnect();
+ $('feed').innerHTML=items.map((f,i)=>{
+  if(f.comm){const k='c'+f.id,u=blob(f.url),by=`<small style="color:#D0B27C;font-weight:600">Subido por ${esc(f.alias||'la comunidad')}</small>`;
+   if(f.tipo==='video'&&u)return `<div class="it"><video src="${u}" playsinline muted loop preload="metadata"></video><button class="snd" data-snd>Activar sonido</button><div class="ov"><h3>${esc(f.texto||'De la comunidad')}</h3><p>${by}</p></div>${sideBtns(k)}</div>`;
+   if(f.tipo==='imagen'&&u)return `<div class="it"><img src="${u}" alt="${esc(f.texto||'Imagen de la comunidad')}" style="width:100%;height:100%;object-fit:contain"><div class="ov"><h3>${esc(f.texto||'')}</h3><p>${by}</p></div>${sideBtns(k)}</div>`;
+   return `<div class="it txt"><div><p>${esc(f.texto||'')}</p>${by}</div></div>`}
+  return f.v?`<div class="it"><video src="vid/${f.v}.mp4" poster="vid/${f.v}.jpg" playsinline muted loop preload="metadata"></video><button class="snd" data-snd>Activar sonido</button><div class="ov"><h3>${esc(f.t)}</h3><p>${esc(f.p)}</p></div>${sideBtns(String(i))}</div>`
+  :`<div class="it txt"><div><p>${esc(f.q)}</p><small>${esc(f.s)}</small></div></div>`}).join('');
+ document.querySelectorAll('#feed .it').forEach(el=>io.observe(el))}
+renderFeed();
 function playVisible(){const f=$('feed');const i=Math.round(f.scrollTop/f.clientHeight);const el=f.children[i];const v=el&&el.querySelector('video');if(v){v.muted=muted;v.play().catch(()=>{})}}
 $('feed').addEventListener('click',e=>{const s=e.target.closest('[data-snd]');if(s){muted=!muted;vids().forEach(v=>v.muted=muted);document.querySelectorAll('[data-snd]').forEach(b=>b.textContent=muted?'Activar sonido':'Silenciar');playVisible();return}
  const l=e.target.closest('[data-like]');if(l){const i=l.dataset.like;likes[i]=!likes[i];ls.set('likes',likes);l.setAttribute('aria-pressed',!!likes[i]);l.querySelector('svg').setAttribute('fill',likes[i]?'#D0B27C':'none');return}
@@ -592,6 +603,44 @@ $('msgs').addEventListener('click',async e=>{const b=e.target.closest('[data-fb]
  if(prev)ch[prev]=Math.max(0,ch[prev]-1);if(prev!==v)ch[v]++;
  try{await db.doc('msgs/'+id).update(ch);if(prev===v)delete myFb[id];else myFb[id]=v;ls.set('fb',myFb);renderMsgs()}catch(err){toast('No se pudo guardar')}});
 
+
+/* ---------- subir contenido de motivación ---------- */
+let assets=null,upTipo='frase';
+function openUpload(){
+ if(!db){return toast(NOCONN)}
+ if(!chatReady()){toast('Crea tu cuenta del Vestuario (o inicia sesión) para subir contenido');return go('chat')}
+ openSheet(`<h2 id="shT" style="font-size:30px">Sube tu <span class="g">motivación</span></h2><p class="mut sm" style="margin:4px 0 0">Una frase, una imagen o un vídeo corto que te mueva. ZÜRS lo revisa antes de publicarlo en el feed.</p>
+ <form id="upF" novalidate><label>Tipo</label><div class="row" id="upT"></div>
+ <div id="upFileW"><label for="upFile">Archivo</label><input id="upFile" type="file"></div>
+ <label for="upTxt" id="upTxtL">Texto</label><textarea id="upTxt" maxlength="140" placeholder="Si te caes, que sea hacia delante."></textarea>
+ <label class="chk"><input type="checkbox" id="upOwn"><span>Es contenido mío o tengo permiso para subirlo. No sale nadie que no haya dado su permiso.</span></label>
+ <button class="btn w" style="margin-top:14px" id="upGo">Enviar a revisión</button><p class="sm mut" style="margin:10px 0 0">Las normas del vestuario también valen aquí: primer fallo, aviso; segundo, baneo.</p></form>`);
+ const setT=()=>{$('upT').innerHTML=[['frase','Frase'],['imagen','Imagen'],['video','Vídeo']].map(([k,n])=>`<button type="button" class="chip" aria-pressed="${upTipo===k}" data-up="${k}">${n}</button>`).join('');
+  $('upFileW').hidden=upTipo==='frase';$('upFile').accept=upTipo==='imagen'?'image/jpeg,image/png,image/webp,image/gif':'video/mp4,video/webm,video/quicktime';$('upTxtL').textContent=upTipo==='frase'?'Tu frase':'Texto (opcional)'};
+ setT();$('upT').onclick=e=>{const b=e.target.closest('[data-up]');if(b){upTipo=b.dataset.up;setT()}};
+ $('upF').onsubmit=sendUpload}
+async function sendUpload(e){e.preventDefault();const texto=$('upTxt').value.trim(),file=$('upFile').files[0];
+ if(upTipo==='frase'&&texto.length<4)return toast('Escribe tu frase');
+ if(upTipo!=='frase'&&!file)return toast('Elige un archivo');
+ if(file&&file.size>32*1024*1024)return toast('El archivo pesa demasiado (máximo 32 MB)');
+ if(file&&upTipo==='imagen'&&!file.type.startsWith('image/'))return toast('Ese archivo no es una imagen');
+ if(file&&upTipo==='video'&&!file.type.startsWith('video/'))return toast('Ese archivo no es un vídeo');
+ if(!$('upOwn').checked)return toast('Confirma que el contenido es tuyo o tienes permiso');
+ if(canWrite===false)return toast(READONLY);
+ $('upGo').disabled=true;$('upGo').textContent='Revisando…';
+ try{
+  if(texto){const m=await moderate(texto);if(!m.ok&&m.cat!=='fuera_de_tema'&&m.cat!=='crisis'){await strike(m.cat,m.motivo);return}}
+  if(file&&upTipo==='imagen'&&sample){try{const lim=await sample.limits();if(lim&&lim.images){const r=await sample.json(`Eres el moderador de ZÜRS (usuarios desde 14 años). ¿Esta imagen es apta para un feed de motivación deportiva? Prohibido: violencia, sangre, armas, desnudos o contenido sexual, apuestas, drogas, símbolos de odio, datos personales visibles. Devuelve SOLO JSON {"permitido":true|false,"categoria":"...","motivo":"frase corta"}`,{images:[file],modelTier:'quick',cache:false});if(r&&r.permitido===false){await strike(String(r.categoria||'imagen'),String(r.motivo||'La imagen no cumple las normas.'));return}}}catch(err){}}
+  let url='',assetId='';
+  if(file){assets=assets||await window.claude?.use?.('assets');if(!assets){toast('Subir archivos no está disponible en esta vista. Prueba con una frase.');return}
+   const up=await assets.upload(file);url=up.url;assetId=up.id}
+  const ref=db.doc('pendientes/'+uid);const cur=await ref.get();const items=cur.exists&&Array.isArray(cur.data().items)?cur.data().items.slice(-19):[];
+  items.push({id:Math.random().toString(36).slice(2,10)+Date.now().toString(36),tipo:upTipo,url,assetId,texto,alias:pub.nick||'Anónimo',uid,t:Date.now()});
+  await ref.set({items});closeSheet();toast('¡Enviado! ZÜRS lo revisa antes de publicarlo.')}
+ catch(err){if(err&&err.code==='unsupported_type')toast(err.message);else if(err&&err.code==='invalid_argument'){canWrite=false;toast(READONLY)}else toast('No se pudo subir. Prueba otra vez.')}
+ finally{const b=$('upGo');if(b){b.disabled=false;b.textContent='Enviar a revisión'}}}
+$('uplBtn').onclick=openUpload;
+
 /* ideas */
 const myVotes=ls.get('votes',{});
 function renderIdeas(){const L=$('iList');if(!db){L.innerHTML=`<p class="mut">${NOCONN}</p>`;return}
@@ -610,17 +659,22 @@ $('iList').addEventListener('click',async e=>{
  const d=e.target.closest('[data-idel]');if(d&&isOwner){try{await db.doc('ideas/'+d.dataset.idel).delete()}catch(err){toast('No se pudo borrar')}}});
 
 /* panel del dueño */
-let pTab='reservas',reservas=[],prod=null;
+let pTab='reservas',reservas=[],prod=null,pendDocs=[],revision={};
+const pendingAll=()=>pendDocs.flatMap(d=>Array.isArray(d.items)?d.items:[]);
+const pendingList=()=>pendingAll().filter(it=>!revision[it.id]).sort((a,b)=>b.t-a.t);
 const PROD0=['Elegir fábrica: Mingxin (Rowena)','Pedir 3 muestras: granate, crema y azul marino (106 $ con envío)','Recibir y revisar muestras','Fotos y vídeos con las muestras','Abrir preventa a los 23 dorsales','Pedido grande + molde TPU (62 $)'];
 function renderPanel(){if(!isOwner)return go('tienda');
- $('pTabs').innerHTML=[['reservas','Reservas'],['ideas','Ideas'],['prod','Producción']].map(([k,n])=>`<button class="chip" aria-pressed="${pTab===k}" data-pt="${k}">${n}</button>`).join('');
+ $('pTabs').innerHTML=[['reservas','Reservas'],['aportes','Aportes'+(pendingList().length?' ('+pendingList().length+')':'')],['ideas','Ideas'],['prod','Producción']].map(([k,n])=>`<button class="chip" aria-pressed="${pTab===k}" data-pt="${k}">${n}</button>`).join('');
  const B=$('pBody');
  if(pTab==='reservas')B.innerHTML=`<div class="card">${reservas.length?reservas.sort((a,b)=>a.n-b.n).map(r=>`<div class="idea"><div class="vote" style="background:var(--gr);color:#f5eee3;font-family:Anton;font-size:22px">${Number(r.n)}</div><div class="x"><b>${esc(r.nombre)}</b> <span class="sm mut">${esc(r.ig)}</span><p class="sm mut">${esc(r.color)} · ${esc(r.manga)} · ${esc(r.talla)}${r.frase?' · «'+esc(r.frase)+'»':''}</p></div></div>`).join(''):'<p class="mut">Aún no hay reservas.</p>'}</div><button class="btn o" id="pCsv" style="margin-top:12px">Copiar como tabla</button>`;
  if(pTab==='ideas')B.innerHTML=`<p class="mut sm">Elige y borra ideas desde la pestaña Ideas: como dueño ves los botones allí, y también los mensajes de soporte.</p><button class="btn" data-go="ideas">Ir a Ideas</button>`;
+ if(pTab==='aportes'){const L=pendingList();B.innerHTML=`<p class="sm mut">Contenido que ha subido la gente. Solo se publica en Mentalidad lo que apruebes.</p><div class="card">${L.length?L.map(it=>{const u=blob(it.url);return `<div class="idea" style="flex-wrap:wrap"><div class="x"><b>${esc(it.alias)}</b> <span class="sm mut">${esc(it.tipo)} · ${ago(it.t)}</span>${it.texto?`<p>${esc(it.texto)}</p>`:''}${u&&it.tipo==='imagen'?`<img src="${u}" alt="" style="width:100%;max-height:260px;object-fit:contain;border-radius:10px;background:#000;margin-top:6px">`:''}${u&&it.tipo==='video'?`<video src="${u}" controls playsinline style="width:100%;max-height:300px;border-radius:10px;background:#000;margin-top:6px"></video>`:''}<div class="row" style="margin-top:8px"><button class="chip" data-ok="${esc(it.id)}">Aprobar</button><button class="chip" data-no="${esc(it.id)}">Rechazar</button></div></div></div>`}).join(''):'<p class="mut">No hay nada pendiente.</p>'}</div>`}
  if(pTab==='prod'){const P=prod||PROD0.map((t,i)=>({t,d:i===0}));B.innerHTML=`<div class="card">${P.map((p,i)=>`<label style="display:flex;gap:12px;align-items:flex-start;margin:0;padding:10px 0;color:var(--ink);font-size:15px;border-bottom:1px solid var(--line)"><input type="checkbox" data-pp="${i}" ${p.d?'checked':''} style="width:24px;height:24px;min-height:0;flex:none;accent-color:var(--gr)"><span style="${p.d?'text-decoration:line-through;color:var(--mut)':''}">${esc(p.t)}</span></label>`).join('')}</div>`}
 }
 $('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b){pTab=b.dataset.pt;renderPanel()}});
 $('pBody').addEventListener('click',async e=>{if(e.target.id==='pCsv'){const csv='dorsal;nombre;instagram;color;manga;talla;frase\n'+reservas.map(r=>[r.n,r.nombre,r.ig,r.color,r.manga,r.talla,r.frase].join(';')).join('\n');try{await navigator.clipboard.writeText(csv);toast('Copiado')}catch(err){toast('No se pudo copiar')}}});
+$('pBody').addEventListener('click',async e=>{const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');if(!ok&&!no)return;const id=(ok||no).dataset[ok?'ok':'no'];const it=pendingAll().find(x=>x.id===id);if(!it)return;
+ try{if(ok)await db.collection('feed').add({id:it.id,tipo:it.tipo,url:blob(it.url),texto:String(it.texto||'').slice(0,140),alias:String(it.alias||'').slice(0,18),t:Date.now()});const d={...(revision||{})};d[id]=ok?'ok':'no';await db.doc('panel/revision').set({done:d});toast(ok?'Publicado en Mentalidad':'Rechazado')}catch(err){toast('No se pudo guardar')}});
 $('pBody').addEventListener('change',async e=>{const c=e.target.closest('[data-pp]');if(!c)return;const P=(prod||PROD0.map((t,i)=>({t,d:i===0}))).map(x=>({...x}));P[c.dataset.pp].d=c.checked;try{await db.doc('panel/prod').set({items:P});}catch(err){toast('No se pudo guardar')}});
 $('adminBtn').onclick=()=>go('panel');
 
@@ -638,9 +692,12 @@ $('adminBtn').onclick=()=>go('panel');
  const late=setTimeout(()=>{if(!msgs.length)$('msgs').innerHTML='<p class="mut" style="text-align:center;margin:auto">No se puede conectar ahora mismo. Vuelve a intentarlo en un rato.</p>'},10000);
  db.collection('dorsales').onSnapshot(s=>{taken={};s.docs.forEach(d=>{if(d.data()?.uid)taken[d.id]=1});renderGrid()},()=>{});
  db.collection('msgs').orderBy('t','desc').limit(150).onSnapshot(s=>{clearTimeout(late);if(!s.metadata.fromCache)s.docChanges().forEach(c=>{const d=c.doc.data();if(c.type==='added'&&d.zumbido&&Date.now()-d.t<15000){const el=document.querySelector('.chat');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(_){}}});msgs=s.docs.map(d=>({id:d.id,...d.data()})).reverse();renderMsgs()},()=>{});
+ db.collection('feed').orderBy('t','desc').limit(30).onSnapshot(s=>{community=s.docs.map(d=>({comm:1,...d.data(),id:d.id}));renderFeed()},()=>{});
  db.doc('ia/apuntes').onSnapshot(s=>{notes=s.exists&&Array.isArray(s.data().items)?s.data().items.map(String):[]},()=>{});
  db.collection('ideas').orderBy('t','desc').limit(200).onSnapshot(s=>{ideas=s.docs.map(d=>({id:d.id,...d.data()}));renderIdeas()},()=>{});
  if(isOwner){db.collection('reservas').onSnapshot(s=>{reservas=s.docs.map(d=>({id:d.id,...d.data()}));if($('v-panel').classList.contains('on'))renderPanel()},()=>{});
+  db.collection('pendientes').onSnapshot(s=>{pendDocs=s.docs.map(d=>d.data());if($('v-panel').classList.contains('on'))renderPanel()},()=>{});
+  db.doc('panel/revision').onSnapshot(s=>{revision=s.exists&&s.data().done?s.data().done:{};if($('v-panel').classList.contains('on'))renderPanel()},()=>{});
   db.doc('panel/prod').onSnapshot(s=>{prod=s.exists?s.data().items:null;if($('v-panel').classList.contains('on'))renderPanel()},()=>{})}
 })();
 
