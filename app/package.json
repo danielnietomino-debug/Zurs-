@@ -1,0 +1,21 @@
+{
+  "name": "zurs-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "App de ZÜRS (clientes + panel privado), empaquetada con Capacitor para iOS y Android",
+  "scripts": {
+    "add:ios": "npx cap add ios",
+    "add:android": "npx cap add android",
+    "sync": "npx cap sync",
+    "ios": "npx cap open ios",
+    "android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
