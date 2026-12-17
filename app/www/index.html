@@ -40,6 +40,30 @@ section.v.on{animation:vin .35s cubic-bezier(.2,.8,.2,1)}
 body.dark .tabs button[aria-current=page]::before{background:rgba(208,178,124,.14)}
 .tabs svg{position:relative}
 @keyframes pill{from{transform:scale(.5);opacity:0}}
+.tabs .tlib{width:30px;height:30px;margin:-3px 0 -3px;position:relative;filter:grayscale(.85) opacity(.65);transition:filter .25s}
+.tabs button[aria-current=page] .tlib{filter:none;animation:wing 2.4s ease-in-out infinite}
+@keyframes wing{0%,100%{transform:scale(1)}8%{transform:scaleX(.78) scaleY(1.04)}16%{transform:scale(1.06)}24%{transform:scaleX(.86)}32%,100%{transform:scale(1)}}
+.tabs button[aria-current=page] svg{animation:tpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tpop{0%{transform:scale(.6) translateY(4px)}100%{transform:none}}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);pointer-events:none;animation:shine 4.5s ease-in-out infinite}
+.btn.o::after{background:linear-gradient(100deg,transparent,rgba(73,4,16,.12),transparent)}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translateY(-1px)}
+.cta{animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:var(--sh3)}50%{box-shadow:var(--sh3),0 0 0 6px rgba(208,178,124,.28)}}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .55s ease-out forwards;z-index:0}
+.chip .rip,.dn .rip,.vote .rip{background:rgba(73,4,16,.18)}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.chip,.dn,.vote{position:relative;overflow:hidden}
+.chip[aria-pressed=true]{animation:cpop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cpop{0%{transform:scale(.92)}100%{transform:none}}
+.dn.sel{animation:flip .55s cubic-bezier(.3,1.3,.5,1)}
+@keyframes flip{0%{transform:perspective(400px) rotateY(0)}100%{transform:perspective(400px) rotateY(360deg)}}
+.side button[aria-pressed=true]{animation:heart .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes heart{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:none}}
+.vote[aria-pressed=true]{animation:cpop .35s cubic-bezier(.3,1.6,.5,1)}
+.pc:active .im{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -120,7 +144,7 @@ textarea{min-height:88px;resize:vertical}
   <div class="pad" style="margin-top:26px"><div class="card" style="background:var(--gr);color:#f5eee3;border:0">
     <h3 style="font-size:28px">23 dorsales. Ni uno más.</h3>
     <p style="margin:6px 0 14px;color:#e7dbc8">Reserva tu número gratis antes de la preventa.</p>
-    <button class="btn" data-go="dorsales" style="background:#f5eee3;color:var(--gr)">Elegir mi dorsal</button></div></div>
+    <button class="btn cta" data-go="dorsales" style="background:#f5eee3;color:var(--gr)">Elegir mi dorsal</button></div></div>
 </section>
 
 <!-- DORSALES -->
@@ -148,7 +172,7 @@ textarea{min-height:88px;resize:vertical}
       <label>Manga</label><div class="row" id="rManga"></div>
       <label>Talla</label><div class="row" id="rTalla"></div>
       <label for="rFrase">Tu frase por dentro (opcional)</label><textarea id="rFrase" maxlength="60" placeholder="Esto no ha terminado aún"></textarea>
-      <button class="btn w" style="margin-top:16px" id="rGo">Reservar mi dorsal</button>
+      <button class="btn w cta" style="margin-top:16px" id="rGo">Reservar mi dorsal</button>
       <p class="note" id="rNote" hidden></p>
     </form>
   </div>
@@ -384,8 +408,8 @@ $('lab').innerHTML=[['andorra.jpg','Concepto','Tercera del FC Andorra','Propuest
 function openSheet(h){$('shBody').innerHTML=h;$('sheet').classList.add('on')}
 function closeSheet(){$('sheet').classList.remove('on')}
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-const TABS=[['tienda','Tienda','<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>'],['dorsales','Dorsales','<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 9h3v8M10 17h6"/>'],['mente','Mentalidad','<path d="M12 4v16M6 8c3-4 9-4 12 0M5 13c3 3 11 3 14 0"/>'],['chat','Vestuario','<path d="M4 5h16v11H9l-5 4z"/>'],['ideas','Ideas','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>']];
-$('tabs').innerHTML=TABS.map(([id,n,p])=>`<button data-go="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>${n}</button>`).join('');
+const TABS=[['tienda','Tienda','<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>'],['dorsales','Dorsales','<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 9h3v8M10 17h6"/>'],['mente','Mentalidad','<path d="M12 4v16M6 8c3-4 9-4 12 0M5 13c3 3 11 3 14 0"/>'],['chat','Vestuario','LIB'],['ideas','Ideas','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>']];
+$('tabs').innerHTML=TABS.map(([id,n,p])=>`<button data-go="${id}">${p==='LIB'?'<img class="tlib" src="img/libelula-tab.png" alt="" aria-hidden="true">':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`}${n}</button>`).join('');
 const VIEWS=['tienda','dorsales','mente','chat','ideas','panel'];
 function go(v){if(!VIEWS.includes(v))v='tienda';document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -704,7 +728,8 @@ $('adminBtn').onclick=()=>go('panel');
 /* pulido: inclinación 3D y vibración suave */
 const canHover=matchMedia('(hover:hover)').matches,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!calm){document.addEventListener('pointermove',e=>{if(!canHover)return;const c=e.target.closest('.pc .im,.lab article');document.querySelectorAll('.tilt').forEach(x=>{if(x!==c){x.style.transform='';x.classList.remove('tilt')}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add('tilt');c.style.transform=`perspective(700px) rotateY(${px*10}deg) rotateX(${-py*10}deg) translateZ(0)`},{passive:true});}
-document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.chip,.dn,.vote,.aib,#tabs button')){try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}}},{passive:true});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip,.dn,.vote,.aib,#tabs button');if(!b)return;try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+ if(calm||!b.matches('.btn,.chip,.dn,.vote'))return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),600)},{passive:true});
 renderShop();renderForm();renderMsgs();renderIdeas();
 const hideSplash=()=>$('splash').classList.add('out');let loaded=false,minT=false;const tryHide=()=>{if(loaded&&minT)hideSplash()};addEventListener('load',()=>{loaded=true;tryHide()});setTimeout(()=>{minT=true;tryHide()},3300);setTimeout(hideSplash,5000);if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(hideSplash,300);
 go(location.hash.slice(1)||'tienda');
